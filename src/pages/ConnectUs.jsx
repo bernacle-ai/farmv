@@ -4,11 +4,11 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import * as z from "zod"
 import emailjs from "emailjs-com"
 import { toast } from "sonner"
-import { Mail, Phone, MapPin, MessageSquare, Rocket, Clock, Loader2, CheckCircle2, Globe } from "lucide-react"
+import { Mail, Phone, MapPin, Clock, Loader2, CheckCircle2 } from "lucide-react"
 
 import Navbar from "@/components/Navbar"
+import { Footer } from "@/pages/Home"
 import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from "@/components/ui/form"
@@ -16,7 +16,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
+  email: z.string().email("Enter a valid email address"),
   phone: z.string().optional(),
   message: z.string().min(10, "Message must be at least 10 characters")
 })
@@ -28,12 +28,7 @@ const ConnectUs = () => {
 
   const form = useForm({
     resolver: zodResolver(contactSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      phone: "",
-      message: ""
-    }
+    defaultValues: { name: "", email: "", phone: "", message: "" }
   })
 
   const onSubmit = async (data) => {
@@ -46,7 +41,7 @@ const ConnectUs = () => {
         message: data.message,
         to_email: "info@farmv.in"
       }
-      
+
       const response = await emailjs.send(
         "service_suyjxrc",
         "template_x8s6cnq",
@@ -58,16 +53,12 @@ const ConnectUs = () => {
         setSubmittedName(data.name)
         setShowThankYou(true)
         form.reset()
-        toast.success("Message sent successfully!", {
-          description: "We'll get back to you within 24 hours."
-        })
+        toast.success("Message sent!", { description: "We'll reply within 24 hours." })
       } else {
-        toast.error("Failed to send message", {
-          description: `Email service returned status: ${response.status}`
-        })
+        toast.error("Couldn't send message", { description: `Status: ${response.status}` })
       }
     } catch (err) {
-      toast.error("Failed to send message", {
+      toast.error("Couldn't send message", {
         description: err.text || "An unexpected error occurred. Please try again."
       })
     } finally {
@@ -76,37 +67,45 @@ const ConnectUs = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F3]">
       <Navbar />
 
-      <section className="pt-40 pb-24 bg-gradient-to-br from-primary/10 via-accent/5 to-secondary/10">
+      {/* Page header */}
+      <section className="pt-28 pb-14 bg-white border-b border-[#E4DFD3]">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6">Let's Connect</h1>
-            <p className="text-xl text-muted-foreground">
-              Have questions? Want to partner with us? Or just curious about what we're building? We'd love to hear from you!
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#C97A2B] mb-3">Get in Touch</p>
+            <h1 className="text-4xl md:text-5xl font-bold text-[#1F2A1D] mb-4">Talk to us</h1>
+            <p className="text-[#5C6B57] text-lg leading-relaxed">
+              Whether you're a farmer wanting to join the pilot, a cooperative looking to partner,
+              or an investor curious about what we're building. We respond within 24 hours.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-16 bg-background">
+      {/* Main content */}
+      <section className="py-16 flex-1">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-            
-            {/* Form */}
-            <Card className="p-8">
-              <h2 className="text-2xl font-bold text-card-foreground mb-6">Send us a Message</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 max-w-5xl mx-auto">
+
+            {/* Form — wider column */}
+            <div className="lg:col-span-3 bg-white border border-[#E4DFD3] rounded-lg p-8">
+              <h2 className="text-xl font-semibold text-[#1F2A1D] mb-6">Send us a message</h2>
               <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5" noValidate>
                   <FormField
                     control={form.control}
                     name="name"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Full Name</FormLabel>
+                        <FormLabel className="text-sm font-medium text-[#1F2A1D]">Full name</FormLabel>
                         <FormControl>
-                          <Input placeholder="Your name" {...field} />
+                          <Input
+                            placeholder="Your name"
+                            className="border-[#E4DFD3] focus-visible:ring-[#2F5D34] bg-[#FAF8F3]"
+                            {...field}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -118,9 +117,14 @@ const ConnectUs = () => {
                     name="email"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Email Address</FormLabel>
+                        <FormLabel className="text-sm font-medium text-[#1F2A1D]">Email address</FormLabel>
                         <FormControl>
-                          <Input type="email" placeholder="your@email.com" {...field} />
+                          <Input
+                            type="email"
+                            placeholder="your@email.com"
+                            className="border-[#E4DFD3] focus-visible:ring-[#2F5D34] bg-[#FAF8F3]"
+                            {...field}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -132,9 +136,16 @@ const ConnectUs = () => {
                     name="phone"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Phone Number (Optional)</FormLabel>
+                        <FormLabel className="text-sm font-medium text-[#1F2A1D]">
+                          Phone number <span className="text-[#5C6B57] font-normal">(optional)</span>
+                        </FormLabel>
                         <FormControl>
-                          <Input type="tel" placeholder="+91 xxxxx xxxxx" {...field} />
+                          <Input
+                            type="tel"
+                            placeholder="+91 xxxxx xxxxx"
+                            className="border-[#E4DFD3] focus-visible:ring-[#2F5D34] bg-[#FAF8F3]"
+                            {...field}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -146,138 +157,125 @@ const ConnectUs = () => {
                     name="message"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Message</FormLabel>
+                        <FormLabel className="text-sm font-medium text-[#1F2A1D]">Message</FormLabel>
                         <FormControl>
-                          <Textarea placeholder="Tell us how we can help..." className="min-h-[120px]" {...field} />
+                          <Textarea
+                            placeholder="Tell us what you're looking for..."
+                            className="min-h-[128px] border-[#E4DFD3] focus-visible:ring-[#2F5D34] bg-[#FAF8F3] resize-none"
+                            {...field}
+                          />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
                     )}
                   />
 
-                  <Button type="submit" className="w-full" size="lg" disabled={isSubmitting}>
+                  <Button
+                    id="contact-submit"
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full bg-[#2F5D34] hover:bg-[#244A29] text-white rounded-[6px] font-medium focus-visible:ring-[#2F5D34]"
+                    size="lg"
+                  >
                     {isSubmitting ? (
-                      <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Sending...
-                      </>
+                      <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Sending…</>
                     ) : (
-                      "Send Message"
+                      "Send message"
                     )}
                   </Button>
                 </form>
               </Form>
-            </Card>
-
-            {/* Sidebar Info */}
-            <div className="space-y-8">
-              <div>
-                <h2 className="text-2xl font-bold text-foreground mb-6">Get in Touch</h2>
-                <div className="space-y-4">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-1">Email</h3>
-                      <a href="mailto:info@farmv.in" className="text-muted-foreground hover:text-primary transition-colors">
-                        info@farmv.in
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
-                      <Phone className="w-5 h-5 text-accent" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-1">Phone</h3>
-                      <a href="tel:+918754055442" className="text-muted-foreground hover:text-accent transition-colors">
-                        +91 8754055442
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-5 h-5 text-secondary" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground mb-1">Location</h3>
-                      <p className="text-muted-foreground">Serving farmers across India & Sri Lanka (Growing)</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <Card className="p-6 bg-gradient-to-br from-primary/5 to-accent/5">
-                <h3 className="text-xl font-bold text-card-foreground mb-4">Why Connect With Us?</h3>
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <MessageSquare className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
-                    <div>
-                      <h4 className="font-semibold text-card-foreground">Ask Anything</h4>
-                      <p className="text-sm text-muted-foreground">Questions about pricing, features, or how we can help your farm</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <Globe className="w-5 h-5 text-accent mt-1 flex-shrink-0" />
-                    <div>
-                      <h4 className="font-semibold text-card-foreground">Partner With Us</h4>
-                      <p className="text-sm text-muted-foreground">Co-ops, agri-businesses, and investors—let's talk collaboration</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <Rocket className="w-5 h-5 text-secondary mt-1 flex-shrink-0" />
-                    <div>
-                      <h4 className="font-semibold text-card-foreground">Join the Team</h4>
-                      <p className="text-sm text-muted-foreground">Passionate about agri-tech? We're always looking for talent</p>
-                    </div>
-                  </div>
-                </div>
-              </Card>
             </div>
 
+            {/* Contact info sidebar */}
+            <div className="lg:col-span-2 space-y-8">
+              <div>
+                <h2 className="text-lg font-semibold text-[#1F2A1D] mb-5">Contact details</h2>
+                <ul className="space-y-5">
+                  {[
+                    { icon: Mail,   label: "Email",    value: "info@farmv.in",   href: "mailto:info@farmv.in" },
+                    { icon: Phone,  label: "Phone",    value: "+91 87540 55442", href: "tel:+918754055442" },
+                    { icon: MapPin, label: "Location", value: "India & Sri Lanka" }
+                  ].map(({ icon: Icon, label, value, href }) => (
+                    <li key={label} className="flex items-start gap-4">
+                      <div className="w-10 h-10 rounded-lg bg-[#2F5D34]/8 flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4 text-[#2F5D34]" />
+                      </div>
+                      <div>
+                        <p className="text-xs font-medium text-[#5C6B57] uppercase tracking-wider mb-1">{label}</p>
+                        {href
+                          ? <a href={href} className="text-[#1F2A1D] font-medium hover:text-[#2F5D34] transition-colors">{value}</a>
+                          : <p className="text-[#1F2A1D] font-medium">{value}</p>
+                        }
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Response time */}
+              <div className="bg-white border border-[#E4DFD3] rounded-lg p-5">
+                <div className="flex items-center gap-3 mb-3">
+                  <Clock className="w-4 h-4 text-[#C97A2B]" />
+                  <span className="text-sm font-semibold text-[#1F2A1D]">Response time</span>
+                </div>
+                <p className="text-sm text-[#5C6B57]">
+                  We reply to all messages within 24 hours on working days. For urgent matters, call us directly.
+                </p>
+              </div>
+
+              {/* Who to reach out */}
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#5C6B57] mb-4">Who reaches out</p>
+                <ul className="space-y-3 text-sm text-[#5C6B57]">
+                  {[
+                    "Farmers wanting to join the pilot",
+                    "Cooperatives and agri-businesses",
+                    "Investors and press enquiries",
+                    "Anyone with questions about FarmV"
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-[#3A7D44] shrink-0 mt-0.5" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Thank You Dialog */}
+      {/* Thank you dialog */}
       <Dialog open={showThankYou} onOpenChange={setShowThankYou}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-md border-[#E4DFD3]">
           <DialogHeader>
             <div className="flex items-center justify-center mb-4">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
-                <CheckCircle2 className="w-8 h-8 text-green-600" />
+              <div className="w-14 h-14 bg-[#2F5D34]/10 rounded-full flex items-center justify-center">
+                <CheckCircle2 className="w-7 h-7 text-[#3A7D44]" />
               </div>
             </div>
-            <DialogTitle className="text-center text-2xl font-bold text-green-800">
-              Thank You, {submittedName}!
+            <DialogTitle className="text-center text-xl font-bold text-[#1F2A1D]">
+              Thanks, {submittedName}
             </DialogTitle>
           </DialogHeader>
           <div className="text-center space-y-4">
-            <p className="text-muted-foreground">Your message has been successfully sent to our team.</p>
-            <div className="bg-green-50 p-4 rounded-lg space-y-3">
-              <div className="flex items-center gap-3 text-sm text-green-700">
-                <Mail className="w-4 h-4" />
-                <span>Message delivered to info@farmv.in</span>
-              </div>
-              <div className="flex items-center gap-3 text-sm text-green-700">
-                <Clock className="w-4 h-4" />
-                <span>We'll respond within 24 hours</span>
-              </div>
+            <p className="text-[#5C6B57] text-sm">Your message has been sent to our team at info@farmv.in.</p>
+            <div className="bg-[#FAF8F3] border border-[#E4DFD3] p-4 rounded-lg text-sm text-[#5C6B57] flex items-center gap-2 justify-center">
+              <Clock className="w-4 h-4 text-[#C97A2B]" />
+              We'll get back to you within 24 hours.
             </div>
-            <p className="text-sm text-muted-foreground">
-              In the meantime, feel free to explore our solutions or check out our latest updates.
-            </p>
-            <Button onClick={() => setShowThankYou(false)} className="w-full">
-              Continue Exploring
+            <Button
+              onClick={() => setShowThankYou(false)}
+              className="w-full bg-[#2F5D34] hover:bg-[#244A29] text-white rounded-[6px]"
+            >
+              Back to the site
             </Button>
           </div>
         </DialogContent>
       </Dialog>
+
+      <Footer />
     </div>
   )
 }
