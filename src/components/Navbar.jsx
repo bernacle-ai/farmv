@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = React.useState(false)
+  const [scrolled, setScrolled] = React.useState(false)
   const location = useLocation()
   const navRef = React.useRef(null)
 
@@ -28,37 +29,54 @@ const Navbar = () => {
     }
   }, [isOpen, closeMenu])
 
+  React.useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 12)
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
   const navLinks = React.useMemo(() => [
     { path: "/", label: "Home" },
-    { path: "/connect", label: "Connect Us" },
-    { path: "/get-app", label: "Get the App" }
+    { path: "/farm-setup", label: "Farm Setup" },
+    { path: "/exports", label: "Exports" },
+    { path: "/connect", label: "Contact" },
+    { path: "/get-app", label: "Get App" }
   ], [])
 
   const getLinkClass = React.useCallback((path) => {
-    return "text-sm font-medium transition-colors hover:text-primary " + (isActive(path) ? "text-primary" : "text-foreground/80")
+    return (
+      "text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm " +
+      (isActive(path) ? "text-primary font-semibold" : "text-foreground/70 hover:text-foreground")
+    )
   }, [isActive])
 
   return (
     <nav
       ref={navRef}
-      className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border"
+      className={[
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-200",
+        scrolled
+          ? "bg-[#FAF8F3] border-b border-[#E4DFD3] shadow-[0_2px_8px_rgba(31,42,29,0.08)]"
+          : "bg-[#FAF8F3]/80 backdrop-blur-md border-b border-transparent"
+      ].join(" ")}
       role="navigation"
       aria-label="Main navigation"
     >
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-20 md:h-25">
-          <Link to="/" className="flex items-center py-2" aria-label="FarmV Home">
+        <div className="flex items-center justify-between h-16 md:h-[72px]">
+          <Link to="/" className="flex items-center py-2 shrink-0" aria-label="FarmV Home">
             <img
               src="/assets/Farmv-LOGO-DIPt5yaE.png"
-              alt="FarmV Logo"
-              className="h-16 md:h-20 w-auto max-h-16 md:max-h-20 object-contain transition-transform duration-200 hover:scale-105"
+              alt="FarmV"
+              className="h-10 md:h-12 w-auto object-contain"
               loading="eager"
               decoding="async"
               width="80"
-              height="80"
+              height="48"
             />
           </Link>
 
+          {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map(({ path, label }) => (
               <Link
@@ -71,38 +89,49 @@ const Navbar = () => {
               </Link>
             ))}
             <Link to="/get-app">
-              <Button size="sm" className="shrink-0">
-                Start Free Trial
+              <Button
+                size="sm"
+                className="shrink-0 bg-[#2F5D34] hover:bg-[#244A29] text-white rounded-[6px] px-5 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F5D34] focus-visible:ring-offset-2"
+              >
+                Get Early Access
               </Button>
             </Link>
           </div>
 
+          {/* Mobile burger */}
           <button
-            className="md:hidden p-2 -m-2 touch-manipulation focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-md transition-colors"
+            className="md:hidden p-2 -m-2 touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-md transition-colors"
             onClick={toggleMenu}
-            onKeyDown={(e) => {
-              if (e.key === "Escape" && isOpen) closeMenu()
-            }}
+            onKeyDown={(e) => { if (e.key === "Escape" && isOpen) closeMenu() }}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
             type="button"
           >
-            {isOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+            {isOpen
+              ? <X className="h-5 w-5 text-foreground" aria-hidden="true" />
+              : <Menu className="h-5 w-5 text-foreground" aria-hidden="true" />
+            }
           </button>
         </div>
 
+        {/* Mobile menu */}
         {isOpen && (
           <div
             id="mobile-menu"
-            className="md:hidden py-4 border-t border-border animate-in slide-in-from-top-2 duration-200"
+            className="md:hidden py-4 border-t border-[#E4DFD3] animate-fade-in"
           >
-            <div className="flex flex-col gap-4" role="menu">
+            <div className="flex flex-col gap-1" role="menu">
               {navLinks.map(({ path, label }) => (
                 <Link
                   key={path}
                   to={path}
-                  className={getLinkClass(path)}
+                  className={
+                    "block px-3 py-2.5 rounded-md text-sm font-medium transition-colors " +
+                    (isActive(path)
+                      ? "text-primary bg-primary/5"
+                      : "text-foreground/70 hover:text-foreground hover:bg-muted")
+                  }
                   onClick={closeMenu}
                   role="menuitem"
                   aria-current={isActive(path) ? "page" : undefined}
@@ -110,9 +139,13 @@ const Navbar = () => {
                   {label}
                 </Link>
               ))}
-              <Link to="/get-app" onClick={closeMenu} className="w-full">
-                <Button size="sm" className="w-full mt-2" role="menuitem">
-                  Start Free Trial
+              <Link to="/get-app" onClick={closeMenu} className="mt-2">
+                <Button
+                  size="sm"
+                  className="w-full bg-[#2F5D34] hover:bg-[#244A29] text-white rounded-[6px] font-medium"
+                  role="menuitem"
+                >
+                  Get Early Access
                 </Button>
               </Link>
             </div>

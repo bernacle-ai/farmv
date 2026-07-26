@@ -5,6 +5,8 @@ import { Toaster } from "sonner"
 import Home from "@/pages/Home"
 import ConnectUs from "@/pages/ConnectUs"
 import GetApp from "@/pages/GetApp"
+import FarmSetup from "@/pages/FarmSetup"
+import Exports from "@/pages/Exports"
 import NotFound from "@/pages/NotFound"
 
 function App() {
@@ -15,6 +17,8 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/connect" element={<ConnectUs />} />
         <Route path="/get-app" element={<GetApp />} />
+        <Route path="/farm-setup" element={<FarmSetup />} />
+        <Route path="/exports" element={<Exports />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>

@@ -1,259 +1,399 @@
 import * as React from "react"
 import { Link } from "react-router-dom"
-import { ArrowRight, Brain, ChartColumn, Cpu, Leaf, Plane, Quote, TrendingUp, Mail, MapPin, MessageSquare, Phone, Globe } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import {
+  ArrowRight,
+  Leaf,
+  Cpu,
+  CloudSun,
+  FlaskConical,
+  Sprout,
+  BarChart2,
+  CheckCircle2,
+  Mail,
+  Phone,
+  MapPin,
+  ChevronRight
+} from "lucide-react"
 import Navbar from "@/components/Navbar"
 
+/* ─── Shared Footer ──────────────────────────────────────── */
+export const Footer = () => (
+  <footer style={{ background: "#1A2B19" }} className="text-white/80 pt-14 pb-8">
+    <div className="container mx-auto px-4 max-w-6xl">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+
+        <div className="md:col-span-2">
+          <div className="flex items-center gap-2 mb-4">
+            <div className="w-8 h-8 rounded-lg bg-[#2F5D34] flex items-center justify-center">
+              <Leaf className="w-4 h-4 text-white" />
+            </div>
+            <span className="text-white font-bold text-xl tracking-tight">FarmV</span>
+          </div>
+          <p className="text-sm leading-relaxed text-white/55 max-w-xs">
+            Technology-driven farm management for modern and organic farming in India and Sri Lanka. Currently in active pilot.
+          </p>
+          <div className="flex items-center gap-4 mt-5">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-white/40 hover:text-white/80 transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter/X" className="text-white/40 hover:text-white/80 transition-colors">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-white/40 hover:text-white/80 transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 className="text-white text-xs font-semibold mb-4 uppercase tracking-widest">Navigation</h4>
+          <ul className="space-y-2.5 text-sm">
+            <li><Link to="/" className="text-white/55 hover:text-white transition-colors">Home</Link></li>
+            <li><Link to="/farm-setup" className="text-white/55 hover:text-white transition-colors">Farm Setup</Link></li>
+            <li><Link to="/exports" className="text-white/55 hover:text-white transition-colors">Exports</Link></li>
+            <li><Link to="/get-app" className="text-white/55 hover:text-white transition-colors">Get App</Link></li>
+            <li><Link to="/connect" className="text-white/55 hover:text-white transition-colors">Contact</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-white text-xs font-semibold mb-4 uppercase tracking-widest">Contact</h4>
+          <ul className="space-y-2.5 text-sm">
+            <li>
+              <a href="mailto:info@farmv.in" className="text-white/55 hover:text-white transition-colors flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 shrink-0" /> info@farmv.in
+              </a>
+            </li>
+            <li>
+              <a href="tel:+918754055442" className="text-white/55 hover:text-white transition-colors flex items-center gap-2">
+                <Phone className="w-3.5 h-3.5 shrink-0" /> +91 87540 55442
+              </a>
+            </li>
+            <li className="flex items-start gap-2 text-white/55">
+              <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" /> India &amp; Sri Lanka
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/30">
+        <span>© {new Date().getFullYear()} FarmV. All rights reserved.</span>
+        <div className="flex items-center gap-5">
+          <a href="#" className="hover:text-white/60 transition-colors">Privacy Policy</a>
+          <a href="#" className="hover:text-white/60 transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+)
+
+/* ─── Home ────────────────────────────────────────────────── */
 const Home = () => {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col" style={{ background: "#FAF8F3" }}>
       <Navbar />
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-400 via-green-500 to-teal-600" />
+      {/* ══════════════════════════════════════════════════
+          HERO: split panel, text always on dark bg
+          ══════════════════════════════════════════════════ */}
+      <section className="min-h-screen grid grid-cols-1 lg:grid-cols-2 pt-[72px]">
+
+        {/* Left: dark panel */}
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-30"
-          style={{ backgroundImage: "url(/assets/hero-agriculture-DXB7Fjsp.jpg)" }}
+          className="flex flex-col justify-center px-8 md:px-16 py-20 lg:py-28"
+          style={{ background: "#1A2B19" }}
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-emerald-600/60 via-green-700/50 to-teal-700/60" />
-        </div>
-        <div className="absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full blur-xl animate-pulse" />
-        <div className="absolute top-40 right-20 w-32 h-32 bg-emerald-300/20 rounded-full blur-2xl animate-pulse" />
-        <div className="absolute bottom-40 left-20 w-24 h-24 bg-teal-300/15 rounded-full blur-xl animate-pulse" />
-        
-        <div className="relative z-10 container mx-auto px-4 py-20 text-center">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 animate-fade-in">
-            Revolutionizing Agriculture,
+          <div className="inline-flex items-center gap-2 mb-10 w-fit">
+            <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "#C97A2B" }} />
+            <span className="text-xs font-medium uppercase tracking-widest" style={{ color: "#C97A2B" }}>
+              Active pilot in India and Sri Lanka
+            </span>
+          </div>
+
+          <h1
+            className="text-4xl md:text-5xl lg:text-[52px] font-bold leading-[1.12] mb-6"
+            style={{ color: "#F5F0E8" }}
+          >
+            Modern farming,
             <br />
-            <span className="text-emerald-100">One Farm at a Time</span>
+            <span style={{ color: "#7CB87F" }}>managed by technology.</span>
           </h1>
-          <p className="text-xl md:text-2xl text-emerald-50 max-w-4xl mx-auto mb-12 leading-relaxed">
-            We're a startup on a mission to transform farming with cutting-edge AI, automation, and direct market access. Join us in building the future of sustainable agriculture.
+
+          <p
+            className="text-lg leading-relaxed mb-10 max-w-md"
+            style={{ color: "rgba(245,240,232,0.65)" }}
+          >
+            FarmV brings precision technology to Indian farms: soil health monitoring, AI-guided crop schedules, and sustainable farming practices that reduce chemical use and improve yield quality.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+
+          <div className="flex flex-col sm:flex-row items-start gap-3">
             <Link to="/get-app">
-              <Button size="lg" className="bg-white text-green-700 hover:bg-emerald-50 hover:text-green-800 shadow-xl hover:shadow-2xl transition-all duration-300 px-8 py-4 text-lg font-semibold">
-                Explore Our Solutions
-                <ArrowRight className="ml-2 hover:translate-x-1 transition-transform" />
-              </Button>
+              <button
+                id="hero-cta"
+                className="inline-flex items-center gap-2 font-semibold px-7 py-3.5 rounded-md transition-all duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                style={{ background: "#C97A2B", color: "#fff" }}
+              >
+                Get Early Access
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </Link>
             <Link to="/connect">
-              <Button variant="outline" size="lg" className="border-2 border-white bg-transparent text-white hover:bg-white hover:text-green-700 shadow-xl hover:shadow-2xl transition-all duration-300 px-8 py-4 text-lg font-semibold">
-                <MessageSquare className="mr-2" />
-                Speak to an Expert
-              </Button>
+              <button
+                className="inline-flex items-center gap-2 font-medium px-6 py-3.5 rounded-md border transition-all duration-200 hover:border-white/40 focus-visible:outline-none"
+                style={{ borderColor: "rgba(245,240,232,0.2)", color: "rgba(245,240,232,0.75)" }}
+              >
+                Talk to us
+                <ChevronRight className="w-4 h-4" />
+              </button>
             </Link>
           </div>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent" />
-      </section>
 
-      {/* Mission Section */}
-      <section className="py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-              Our Mission: Scaling Change in Agriculture
-            </h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              We're a passionate startup building technology that empowers farmers at every scale. From smallholder farmers to large cooperatives, we're creating tools that make precision agriculture accessible, profitable, and sustainable.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed mt-6">
-              Our platform bridges traditional farming wisdom with modern AI and automation—helping you make data-driven decisions, reduce waste, and connect directly to global markets. We're not just building software; we're building a movement toward smarter, fairer agriculture.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          <div className="flex flex-wrap items-center gap-5 mt-12 pt-10" style={{ borderTop: "1px solid rgba(245,240,232,0.1)" }}>
             {[
-              { icon: ChartColumn, title: "AI-Powered Insights", description: "Real-time data analytics that turn your farm into a smart operation." },
-              { icon: Globe, title: "Direct Market Access", description: "Connect directly to buyers worldwide—no middlemen, maximum profit." },
-              { icon: Cpu, title: "Smart Automation", description: "Drones and robotics that scale with your ambitions." },
-              { icon: Leaf, title: "Sustainable Growth", description: "Profitability and planet protection go hand in hand." }
-            ].map((item, idx) => {
-              const Icon = item.icon
-              return (
-                <Card key={idx} className="p-6 text-center hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-border bg-card">
-                  <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
-                    <Icon className="w-8 h-8 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold text-card-foreground mb-3">{item.title}</h3>
-                  <p className="text-muted-foreground">{item.description}</p>
-                </Card>
-              )
-            })}
+              { val: "800+", lbl: "Acres managed" },
+              { val: "123",  lbl: "Farm partners" },
+              { val: "2",    lbl: "Countries" },
+            ].map(({ val, lbl }) => (
+              <div key={lbl}>
+                <div className="text-2xl font-bold" style={{ color: "#7CB87F" }}>{val}</div>
+                <div className="text-xs mt-0.5" style={{ color: "rgba(245,240,232,0.45)" }}>{lbl}</div>
+              </div>
+            ))}
           </div>
         </div>
-      </section>
 
-      {/* Solutions Section */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Solutions Built for Modern Farmers
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Affordable, scalable technology that grows with your farm
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {[
-              {
-                icon: Brain,
-                title: "Smart Farming Platform",
-                description: "Our AI-powered platform gives you actionable insights from satellite imagery, drone data, and IoT sensors. Get real-time alerts on crop health, optimize resource usage, and make confident decisions backed by data. Start with our free tier and scale as you grow.",
-                gradient: "from-primary to-primary/80"
-              },
-              {
-                icon: Plane,
-                title: "Drone & Automation Services",
-                description: "Access cutting-edge farming automation without the massive investment. Our drone-as-a-service model provides precision spraying, seeding, and monitoring at a fraction of traditional costs. Book on-demand or subscribe for regular service.",
-                gradient: "from-accent to-accent/80"
-              },
-              {
-                icon: TrendingUp,
-                title: "Direct Market Platform",
-                description: "Skip the middlemen. Our digital marketplace connects you directly with verified buyers—from local wholesalers to international exporters. Set your prices, track your shipments, and get paid faster with complete transparency.",
-                gradient: "from-secondary to-secondary/80"
-              }
-            ].map((item, idx) => {
-              const Icon = item.icon
-              return (
-                <Card key={idx} className="relative overflow-hidden hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-border group">
-                  <div className={`absolute top-0 left-0 right-0 h-2 bg-gradient-to-r ${item.gradient}`} />
-                  <div className="p-8">
-                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-xl bg-gradient-to-br from-muted to-muted/50 mb-6 group-hover:scale-110 transition-transform">
-                      <Icon className="w-8 h-8 text-primary" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-card-foreground mb-4">{item.title}</h3>
-                    <p className="text-muted-foreground leading-relaxed">{item.description}</p>
-                  </div>
-                </Card>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-24 bg-primary text-primary-foreground relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5">
+        {/* Right: farm photo, no text on image */}
+        <div className="relative hidden lg:block">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: "url(/assets/hero-agriculture-DXB7Fjsp.jpg)" }}
+          />
           <div
             className="absolute inset-0"
-            style={{ backgroundImage: "radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0)", backgroundSize: "40px 40px" }}
+            style={{ background: "linear-gradient(135deg, rgba(26,43,25,0.35) 0%, transparent 60%)" }}
           />
         </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
-            Our Impact, By the Numbers
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-            {[
-              { value: "800+", label: "Acres Under Management" },
-              { value: "123", label: "Farmers & Partners in Our Network" },
-              { value: "30%", label: "Average Reduction in Water & Chemical Use" },
-              { value: "2", label: "Countries of Operation (India & Sri Lanka - Growing)" }
-            ].map((stat, idx) => (
-              <div key={idx} className="text-center p-6 backdrop-blur-sm bg-primary-foreground/5 rounded-lg hover:bg-primary-foreground/10 transition-all">
-                <div className="text-5xl md:text-6xl font-bold mb-2 text-secondary">{stat.value}</div>
-                <div className="text-lg text-primary-foreground/90">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-24 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-            Farmers Already Seeing Results
-          </h2>
-          <p className="text-center text-muted-foreground text-lg max-w-2xl mx-auto">
-            Join thousands of farmers transforming their operations
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto mt-16">
-            {[
-              {
-                quote: "I was skeptical about tech on my small farm, but their platform is so easy to use. Now I know exactly when to water and fertilize. My yields are up 35% and I'm saving money on inputs. Best decision I made this year.",
-                author: "Rajesh Patel",
-                role: "Small-scale Farmer, Gujarat"
-              },
-              {
-                quote: "The drone service is incredible. We used to spend days manually inspecting our fields. Now we get detailed health reports in hours. Early pest detection alone saved us thousands this season.",
-                author: "Carlos M.",
-                role: "Farm Manager, Brazil"
-              },
-              {
-                quote: "Finally, a platform that connects us directly to serious buyers. No more dealing with local traders who dictate prices. We're exporting internationally and getting fair market rates.",
-                author: "Amara K.",
-                role: "Cooperative Leader, Kenya"
-              }
-            ].map((item, idx) => (
-              <Card key={idx} className="p-8 hover:shadow-xl transition-all duration-300 border-border bg-card relative">
-                <Quote className="w-10 h-10 text-primary/20 mb-4" />
-                <p className="text-card-foreground leading-relaxed mb-6 italic">"{item.quote}"</p>
-                <div className="border-t border-border pt-4">
-                  <p className="font-semibold text-card-foreground">{item.author}</p>
-                  <p className="text-sm text-muted-foreground">{item.role}</p>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Call to Action Section */}
-      <section className="py-24 bg-gradient-to-br from-primary to-primary/90 text-primary-foreground">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Let's Transform Your Farm Together
+      {/* ══════════════════════════════════════════════════
+          WHAT WE DO: 3 core pillars
+          ══════════════════════════════════════════════════ */}
+      <section className="py-24" style={{ background: "#FAF8F3" }}>
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="mb-14">
+            <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#C97A2B" }}>What We Do</p>
+            <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#1F2A1D" }}>
+              Farm management powered by technology
             </h2>
-            <p className="text-xl text-primary-foreground/90 mb-12 leading-relaxed">
-              Whether you're just starting out or scaling up, we're here to help. Get in touch and let's discuss how our platform can work for you.
+            <p className="mt-3 text-lg max-w-2xl leading-relaxed" style={{ color: "#5C6B57" }}>
+              Most farms in India still rely on guesswork for when to water, what to spray, and how to grow sustainably. FarmV replaces guesswork with data.
             </p>
-            <Link to="/get-app">
-              <Button variant="hero" size="lg" className="mb-16 hover:scale-105">
-                Start Your Free Trial
-              </Button>
-            </Link>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-              <div className="flex flex-col items-center gap-3">
-                <div className="w-14 h-14 rounded-full bg-primary-foreground/10 flex items-center justify-center">
-                  <Mail className="w-6 h-6" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                icon: Cpu,
+                label: "Precision Technology",
+                title: "Sensor-driven farm monitoring",
+                desc: "IoT soil sensors and satellite data feed your farm's real-time dashboard. Moisture levels, nutrient density, temperature, and crop stress indicators all in one place."
+              },
+              {
+                icon: Leaf,
+                label: "Organic and Sustainable",
+                title: "Reduce chemicals, improve quality",
+                desc: "FarmV maps your soil chemistry and recommends natural amendments and organic protocols that improve soil health season over season."
+              },
+              {
+                icon: CloudSun,
+                label: "AI Crop Advisory",
+                title: "Daily schedules based on your field",
+                desc: "Each morning you get a clear action plan: irrigation timing, fertilisation schedule, pest watch. Generated from your actual soil readings, local weather, and crop stage."
+              }
+            ].map((card, i) => {
+              const Icon = card.icon
+              return (
+                <div
+                  key={i}
+                  className="rounded-xl p-7 border transition-shadow duration-200 hover:shadow-lg"
+                  style={{ background: "#fff", borderColor: "#E4DFD3" }}
+                >
+                  <span className="text-xs font-semibold uppercase tracking-widest" style={{ color: "#C97A2B" }}>{card.label}</span>
+                  <div className="w-10 h-10 rounded-lg flex items-center justify-center mt-4 mb-4" style={{ background: "rgba(47,93,52,0.08)" }}>
+                    <Icon className="w-5 h-5" style={{ color: "#2F5D34" }} />
+                  </div>
+                  <h3 className="text-lg font-semibold mb-2" style={{ color: "#1F2A1D" }}>{card.title}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: "#5C6B57" }}>{card.desc}</p>
                 </div>
-                <h3 className="font-semibold text-lg">Email</h3>
-                <a href="mailto:info@farmv.in" className="text-primary-foreground/80 hover:text-secondary transition-colors">
-                  info@farmv.in
-                </a>
-              </div>
-              <div className="flex flex-col items-center gap-3">
-                <div className="w-14 h-14 rounded-full bg-primary-foreground/10 flex items-center justify-center">
-                  <Phone className="w-6 h-6" />
-                </div>
-                <h3 className="font-semibold text-lg">Phone</h3>
-                <a href="tel:+918754055442" className="text-primary-foreground/80 hover:text-secondary transition-colors">
-                  +91 8754055442
-                </a>
-              </div>
-              <div className="flex flex-col items-center gap-3">
-                <div className="w-14 h-14 rounded-full bg-primary-foreground/10 flex items-center justify-center">
-                  <MapPin className="w-6 h-6" />
-                </div>
-                <h3 className="font-semibold text-lg">Location</h3>
-                <p className="text-primary-foreground/80">
-                  Serving partners in India & Sri Lanka (Growing)
-                </p>
-              </div>
-            </div>
+              )
+            })}
           </div>
         </div>
       </section>
+
+      {/* How It Works */}
+
+      <section className="py-24" style={{ background: "#FAF8F3" }}>
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-16">
+            <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#C97A2B" }}>How It Works</p>
+            <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#1F2A1D" }}>
+              From field to smart farm in four steps
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+            <div className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-px" style={{ background: "#E4DFD3", zIndex: 0 }} />
+
+            {[
+              { num: "01", icon: FlaskConical, title: "Soil and field assessment", desc: "We analyse your soil type, pH, nutrients, and crop history." },
+              { num: "02", icon: Sprout,       title: "Set up your farm profile",  desc: "Enter your crops, farm size, and connect sensors if available." },
+              { num: "03", icon: BarChart2,    title: "Receive your daily advisory", desc: "Each morning: what to do, when, and why, based on real field data." },
+              { num: "04", icon: Leaf,         title: "Track soil health over time", desc: "Watch your soil recover, chemical use fall, and yield quality rise." }
+            ].map((step, i) => {
+              const Icon = step.icon
+              return (
+                <div key={i} className="relative flex flex-col items-center text-center z-10">
+                  <div
+                    className="w-20 h-20 rounded-full flex items-center justify-center mb-5 border-2"
+                    style={{ background: "#FAF8F3", borderColor: "#E4DFD3" }}
+                  >
+                    <Icon className="w-8 h-8" style={{ color: "#2F5D34" }} />
+                  </div>
+                  <span className="text-xs font-bold tracking-widest mb-2" style={{ color: "#C97A2B" }}>{step.num}</span>
+                  <h3 className="text-base font-semibold mb-2 leading-snug" style={{ color: "#1F2A1D" }}>{step.title}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: "#5C6B57" }}>{step.desc}</p>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════
+          THE DIFFERENCE: traditional vs FarmV
+          ══════════════════════════════════════════════════ */}
+      <section className="py-24 border-y" style={{ background: "#fff", borderColor: "#E4DFD3" }}>
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="text-center mb-14">
+            <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#C97A2B" }}>The Difference</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: "#1F2A1D" }}>
+              What changes when you farm with FarmV
+            </h2>
+            <p className="text-lg max-w-xl mx-auto" style={{ color: "#5C6B57" }}>
+              Replacing guesswork with real data, and chemical dependency with soil science.
+            </p>
+          </div>
+
+          <div className="overflow-hidden rounded-xl border" style={{ borderColor: "#E4DFD3" }}>
+            <div className="grid grid-cols-2 text-sm font-semibold" style={{ background: "#1A2B19", color: "#fff" }}>
+              <div className="px-7 py-4 border-r" style={{ borderColor: "rgba(255,255,255,0.1)" }}>Traditional farming</div>
+              <div className="px-7 py-4" style={{ color: "#7CB87F" }}>With FarmV</div>
+            </div>
+
+            {[
+              {
+                before: "Watering schedule based on habit or guesswork, not soil moisture",
+                after:  "Irrigation triggered by real soil moisture readings from your field"
+              },
+              {
+                before: "Chemicals sprayed on a fixed calendar, whether or not crops need it",
+                after:  "Targeted spray advisory based on pest risk data and crop stage"
+              },
+              {
+                before: "No visibility into soil health, same inputs, declining yields each year",
+                after:  "Soil health dashboard showing improvement season over season"
+              },
+              {
+                before: "Input decisions based on what the local shop recommends",
+                after:  "Organic amendment recommendations matched to your soil chemistry"
+              },
+              {
+                before: "Manual field inspection, problems found only after visible damage",
+                after:  "Drone and satellite monitoring catches stress before damage appears"
+              }
+            ].map((row, i) => (
+              <div
+                key={i}
+                className="grid grid-cols-2 text-sm border-t"
+                style={{ borderColor: "#E4DFD3", background: i % 2 === 0 ? "#fff" : "#FAF8F3" }}
+              >
+                <div className="px-7 py-4 flex items-start gap-3 border-r" style={{ borderColor: "#E4DFD3", color: "#5C6B57" }}>
+                  <svg className="w-4 h-4 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#B3413A" strokeWidth="2.5" strokeLinecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                  {row.before}
+                </div>
+                <div className="px-7 py-4 flex items-start gap-3" style={{ color: "#1F2A1D" }}>
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#3A7D44" }} />
+                  {row.after}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════
+          PILOT NUMBERS
+          ══════════════════════════════════════════════════ */}
+      <section className="py-20" style={{ background: "#2F5D34" }}>
+        <div className="container mx-auto px-4 max-w-5xl">
+          <p className="text-center text-xs font-semibold uppercase tracking-widest mb-12" style={{ color: "rgba(255,255,255,0.4)" }}>
+            Active pilot — numbers as of today
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-3xl mx-auto">
+            {[
+              { val: "800+", lbl: "Acres under technology management" },
+              { val: "123",  lbl: "Farmers and cooperative partners" },
+              { val: "2",    lbl: "Countries: India and Sri Lanka" }
+            ].map((s, i) => (
+              <div
+                key={i}
+                className="text-center py-10 px-6 rounded-xl border"
+                style={{ background: "rgba(255,255,255,0.05)", borderColor: "rgba(255,255,255,0.08)" }}
+              >
+                <div className="text-5xl font-bold mb-2" style={{ color: "#C97A2B" }}>{s.val}</div>
+                <div className="text-sm" style={{ color: "rgba(255,255,255,0.6)" }}>{s.lbl}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════════════
+          FINAL CTA
+          ══════════════════════════════════════════════════ */}
+      <section className="py-24" style={{ background: "#FAF8F3" }}>
+        <div className="container mx-auto px-4 max-w-2xl text-center">
+          <div
+            className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium mb-8"
+            style={{ background: "rgba(47,93,52,0.08)", color: "#2F5D34" }}
+          >
+            <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "#3A7D44" }} />
+            Onboarding now in Tamil Nadu and Karnataka
+          </div>
+
+          <h2 className="text-3xl md:text-4xl font-bold mb-5" style={{ color: "#1F2A1D" }}>
+            We're running pilots now.<br />Join the next phase.
+          </h2>
+
+          <p className="text-lg mb-10 leading-relaxed" style={{ color: "#5C6B57" }}>
+            FarmV is onboarding farms across India and Sri Lanka. Early access is free during the pilot period.
+          </p>
+
+          <Link to="/get-app">
+            <button
+              id="pilot-cta"
+              className="inline-flex items-center gap-2 font-semibold px-8 py-4 rounded-md transition-all duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2"
+              style={{ background: "#2F5D34", color: "#fff" }}
+            >
+              Apply for Early Access
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </Link>
+        </div>
+      </section>
+
+      <Footer />
     </div>
   )
 }

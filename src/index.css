@@ -1,65 +1,103 @@
+/* ─── Google Fonts ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Design Tokens ────────────────────────────────────────── */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 150 10% 15%;
+    /* Backgrounds */
+    --background: 40 33% 97%;        /* #FAF8F3 warm off-white */
+    --foreground: 128 16% 13%;       /* #1F2A1D near-black, green undertone */
+
+    /* Surfaces */
     --card: 0 0% 100%;
-    --card-foreground: 150 10% 15%;
+    --card-foreground: 128 16% 13%;
     --popover: 0 0% 100%;
-    --popover-foreground: 150 10% 15%;
-    --primary: 142 76% 36%;
+    --popover-foreground: 128 16% 13%;
+
+    /* Brand — deep farm green */
+    --primary: 125 33% 27%;          /* #2F5D34 */
     --primary-foreground: 0 0% 100%;
-    --secondary: 45 93% 58%;
-    --secondary-foreground: 150 10% 15%;
-    --muted: 150 20% 96%;
-    --muted-foreground: 150 10% 45%;
-    --accent: 171 100% 41%;
+
+    /* Accent — soil amber (NOT cyan) */
+    --accent: 32 63% 48%;            /* #C97A2B */
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
+
+    /* Secondary — warm amber-yellow for stats/highlights */
+    --secondary: 38 80% 52%;
+    --secondary-foreground: 128 16% 13%;
+
+    /* Muted */
+    --muted: 100 15% 94%;
+    --muted-foreground: 120 10% 40%; /* #5C6B57 */
+
+    /* UI chrome */
+    --border: 36 20% 88%;            /* #E4DFD3 */
+    --input: 36 20% 88%;
+    --ring: 125 33% 27%;
+    --radius: 0.5rem;
+
+    /* Feedback */
+    --destructive: 3 50% 46%;        /* #B3413A */
     --destructive-foreground: 0 0% 100%;
-    --border: 150 20% 90%;
-    --input: 150 20% 90%;
-    --ring: 142 76% 36%;
-    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 150 15% 8%;
-    --foreground: 150 10% 95%;
-    --card: 150 15% 12%;
-    --card-foreground: 150 10% 95%;
-    --popover: 150 15% 12%;
-    --popover-foreground: 150 10% 95%;
-    --primary: 142 76% 46%;
+    --background: 128 15% 8%;
+    --foreground: 120 10% 93%;
+    --card: 128 15% 12%;
+    --card-foreground: 120 10% 93%;
+    --popover: 128 15% 12%;
+    --popover-foreground: 120 10% 93%;
+    --primary: 125 33% 40%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 45 93% 58%;
-    --secondary-foreground: 150 10% 15%;
-    --muted: 150 15% 18%;
-    --muted-foreground: 150 10% 65%;
-    --accent: 171 100% 51%;
+    --accent: 32 63% 55%;
     --accent-foreground: 0 0% 100%;
-    --border: 150 15% 20%;
-    --input: 150 15% 20%;
-    --ring: 142 76% 46%;
+    --secondary: 38 70% 50%;
+    --secondary-foreground: 128 16% 13%;
+    --muted: 128 15% 18%;
+    --muted-foreground: 120 10% 60%;
+    --border: 128 15% 22%;
+    --input: 128 15% 22%;
+    --ring: 125 33% 40%;
+    --destructive: 3 50% 52%;
+    --destructive-foreground: 0 0% 100%;
   }
 }
 
+/* ─── Base Styles ──────────────────────────────────────────── */
 @layer base {
   * {
     @apply border-border;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', system-ui, sans-serif;
+    line-height: 1.15;
+    font-weight: 700;
   }
 }
 
-@keyframes fade-in {
-  0% {
+/* ─── Animations ───────────────────────────────────────────── */
+@keyframes fade-up {
+  from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -67,6 +105,21 @@
   }
 }
 
-.animate-fade-in {
-  animation: fade-in 0.8s ease-out;
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out both;
+}
+
+/* Staggered children */
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 80ms; }
+.stagger > *:nth-child(3) { animation-delay: 160ms; }
+.stagger > *:nth-child(4) { animation-delay: 240ms; }
