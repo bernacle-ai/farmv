@@ -106,7 +106,7 @@ const Home = () => {
           <div className="inline-flex items-center gap-2 mb-10 w-fit">
             <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: "#C97A2B" }} />
             <span className="text-xs font-medium uppercase tracking-widest" style={{ color: "#C97A2B" }}>
-              Active pilot in India and Sri Lanka
+              Active pilot in India
             </span>
           </div>
 
@@ -123,7 +123,7 @@ const Home = () => {
             className="text-lg leading-relaxed mb-10 max-w-md"
             style={{ color: "rgba(245,240,232,0.65)" }}
           >
-            FarmV brings precision technology to Indian farms: soil health monitoring, AI-guided crop schedules, and sustainable farming practices that reduce chemical use and improve yield quality.
+            From the first seed to the final harvest, FarmV puts the power of smart farming in every farmer's hands across India. Know your soil, track your crops, and sprays at the right time, so nothing goes to waste and every harvest counts.
           </p>
 
           <div className="flex flex-col sm:flex-row items-start gap-3">
@@ -133,7 +133,7 @@ const Home = () => {
                 className="inline-flex items-center gap-2 font-semibold px-7 py-3.5 rounded-md transition-all duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
                 style={{ background: "#C97A2B", color: "#fff" }}
               >
-                Get Early Access
+                Book a farm visit
                 <ArrowRight className="w-4 h-4" />
               </button>
             </Link>
@@ -150,9 +150,9 @@ const Home = () => {
 
           <div className="flex flex-wrap items-center gap-5 mt-12 pt-10" style={{ borderTop: "1px solid rgba(245,240,232,0.1)" }}>
             {[
-              { val: "800+", lbl: "Acres managed" },
-              { val: "123",  lbl: "Farm partners" },
-              { val: "2",    lbl: "Countries" },
+              { val: "100+", lbl: "Acres managed" },
+              { val: "41",  lbl: "Farm partners" },
+              { val: "1",    lbl: "Countries" },
             ].map(({ val, lbl }) => (
               <div key={lbl}>
                 <div className="text-2xl font-bold" style={{ color: "#7CB87F" }}>{val}</div>
@@ -181,10 +181,13 @@ const Home = () => {
       <section className="py-24" style={{ background: "#FAF8F3" }}>
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="mb-14">
-            <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#C97A2B" }}>What We Do</p>
+            <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: "#C97A2B" }}>Farming shouldn't depend on guesswork</p>
             <h2 className="text-3xl md:text-4xl font-bold" style={{ color: "#1F2A1D" }}>
               Farm management powered by technology
             </h2>
+            <p className="mt-2 text-base font-medium" style={{ color: "#5C6B57" }}>
+              Understand your irrigation patterns and spot areas that need water before your crops feel the stress.
+            </p>
             <p className="mt-3 text-lg max-w-2xl leading-relaxed" style={{ color: "#5C6B57" }}>
               Most farms in India still rely on guesswork for when to water, what to spray, and how to grow sustainably. FarmV replaces guesswork with data.
             </p>
